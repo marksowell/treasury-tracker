@@ -1,0 +1,42 @@
+# Personal account exports and backups
+*.csv
+!/examples/positions.csv
+!/examples/history.csv
+*.tsv
+*.xls
+*.xlsx
+*.ofx
+*.qfx
+*.qif
+/exports/
+/backups/
+/private-data/
+*positions*.json
+*portfolio*.json
+portfolio.local.*
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local portfolio or database snapshots
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# Python and editor/OS artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.DS_Store
+.idea/
+.vscode/
