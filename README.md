@@ -26,11 +26,9 @@ Alternatively, use Teely's **Add App with AI** on the locally cloned project fol
 
 ## Screenshots
 
-The screenshots below show sample holdings with a portfolio value of about **$2.15 million**. Open `http://127.0.0.1:4174/?example=1` to view the same sample dashboard locally. Example mode does not read or change your saved positions, cash, or settings.
+The screenshot shows sample holdings with a portfolio value of about **$2.15 million**. Open `http://127.0.0.1:4174/?example=1` to view the same sample dashboard locally. Example mode does not read or change your saved positions, cash, or settings.
 
-![Treasury Tracker overview with sample data](docs/screenshots/overview.png)
-
-<img src="docs/screenshots/positions.png" alt="Treasury Tracker positions table with sample data" width="583" height="730">
+<img src="docs/screenshots/dashboard.png" alt="Treasury Tracker full dashboard with sample data" width="1451" height="2205">
 
 ## Import Fidelity positions and dates
 
