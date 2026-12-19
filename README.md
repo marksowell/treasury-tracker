@@ -14,13 +14,15 @@ Open <http://127.0.0.1:4174/>. Keep the server running while using the dashboard
 
 ### Run with Teely
 
-Configure this folder as a local Teely project with:
+You can use [Teely](https://github.com/marksowell/teely) to start and manage the local app server on your computer. Configure this folder as a Teely project with:
 
 - **Port:** `4174`
 - **Command:** `python3 server.py`
 - **Health path:** `/`
 
-Then open the local Teely hostname for the project (for example, `https://treasury-tracker.localhost`). Teely manages the local server; the portfolio stays in the browser.
+Then open the local hostname for the project (for example, `https://treasury-tracker.localhost`). Teely starts and manages the local server; this does not host the app in the cloud. Portfolio data stays in browser storage on your machine.
+
+Alternatively, use Teely's **Add App with AI** on the locally cloned project folder. It can draft the registration from the README and startup details; review the command, port, and health path before saving. This repository does not need a separate Teely settings file.
 
 ## Screenshots
 
@@ -72,7 +74,7 @@ Open `http://127.0.0.1:4174/?import-example=1` to try the import flow in an isol
 
 ## Data and estimates
 
-Rates come from the U.S. Treasury's published daily par yield curve. They are end-of-day benchmark rates, not live CNBC quotes, a quote for a particular bill, or a guarantee of the yield available in a brokerage account.
+Rates come from the U.S. Treasury's published daily par yield curve. They are end-of-day benchmark rates, not a quote for a particular bill or a guarantee of the yield available in a brokerage account.
 
 Bill yield estimates annualize the cost-to-redemption return over the bill's issue-to-maturity period when an issue date is available. Positions exports may omit purchase dates. Import an Activity & Orders History CSV to use Fidelity trade dates; Treasury issue dates are only a fallback estimate and can differ for secondary-market purchases. Liquidity guidance assumes bills are held to maturity. It is a rule-based planning aid, not personalized financial advice. This app does not connect to a generative AI service.
 
@@ -81,3 +83,7 @@ Bill yield estimates annualize the cost-to-redemption return over the bill's iss
 - `index.html` — dashboard UI, charts, CSV import, and browser-side portfolio storage.
 - `server.py` — local static server and Treasury data proxies (Python standard library only).
 - `.gitignore` — ignores local exports, environment files, caches, and other private/local artifacts.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
