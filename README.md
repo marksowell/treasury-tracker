@@ -30,7 +30,7 @@ The screenshots below show sample holdings with a portfolio value of about **$2.
 
 ![Treasury Tracker overview with sample data](docs/screenshots/overview.png)
 
-![Treasury Tracker positions table with sample data](docs/screenshots/positions.png)
+<img src="docs/screenshots/positions.png" alt="Treasury Tracker positions table with sample data" width="1166" height="1460">
 
 ## Import Fidelity positions and dates
 
