@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Small localhost server for Treasury Tracker, including a Treasury XML proxy."""
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -12,7 +13,7 @@ import ssl
 import threading
 import time
 import xml.etree.ElementTree as ET
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urlencode
 
 ROOT = Path(__file__).resolve().parent
 TREASURY_CURRENT = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/current-month/par-yield-curve/xml/current-month.xml"
@@ -23,7 +24,7 @@ TENORS = {
     "6 Mo": "BC_6MONTH", "1 Yr": "BC_1YEAR",
 }
 TLS_CONTEXT = ssl.create_default_context(cafile="/etc/ssl/cert.pem")
-cache = {"at": 0, "payload": None}
+cache = {}
 cache_lock = threading.Lock()
 auction_cache = {"at": 0, "payload": None}
 auction_lock = threading.Lock()
@@ -93,6 +94,19 @@ def fetch_yields():
     return {"source": "U.S. Treasury daily par yield curve", "updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "rows": sorted({row["date"]: row for row in records}.values(), key=lambda row: row["date"])}
 
 
+def fetch_yields_years(years):
+    first_year = date.today().year - years
+    requested = range(first_year, date.today().year + 1)
+
+    def fetch_year(year):
+        url = f"{TREASURY_MONTHLY}?data=daily_treasury_yield_curve&field_tdr_date_value={year}"
+        return parse_xml(get_xml(url))
+
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        records = [row for part in executor.map(fetch_year, requested) for row in part]
+    return {"source": "U.S. Treasury daily par yield curve", "updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "rows": sorted({row["date"]: row for row in records}.values(), key=lambda row: row["date"])}
+
+
 def fetch_auction_dates():
     # Fetch the same public auction history for every user, then match positions
     # in the browser. No portfolio CUSIPs are sent to Treasury or stored here.
@@ -145,15 +159,24 @@ class Handler(SimpleHTTPRequestHandler):
             return
         if route != "/api/yields":
             return super().do_GET()
+        try:
+            years = int(parse_qs(self.path.partition("?")[2]).get("years", ["1"])[0])
+        except ValueError:
+            self.send_error(400, "Invalid yield history range")
+            return
+        if years not in {1, 5, 10}:
+            self.send_error(400, "Unsupported yield history range")
+            return
         with cache_lock:
-            if cache["payload"] is not None and time.time() - cache["at"] < 600:
-                payload = cache["payload"]
+            cached = cache.get(years)
+            if cached is not None and time.time() - cached["at"] < 600:
+                payload = cached["payload"]
             else:
                 try:
-                    payload = fetch_yields()
+                    payload = fetch_yields() if years == 1 else fetch_yields_years(years)
                     if not payload["rows"]:
                         raise ValueError("Treasury returned no yield rows")
-                    cache.update(at=time.time(), payload=payload)
+                    cache[years] = {"at": time.time(), "payload": payload}
                 except Exception as error:
                     self.send_error(502, f"Could not load Treasury data: {error}")
                     return

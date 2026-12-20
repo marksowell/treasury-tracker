@@ -57,7 +57,7 @@ Open `http://127.0.0.1:4174/?import-example=1` to try the import flow in an isol
 
 ## Features
 
-- Treasury daily par yield curve history for 1 week, 2 weeks, 1 month, 2 months, 3 months, 6 months, and 1 year.
+- Treasury daily par yield curve history across selectable windows from 1 week through 10 years.
 - A single tenor view and a combined chart for 1, 2, and 3 month, 6 month, and 1 year rates.
 - Fidelity Positions CSV import for Treasury bills and cash, plus History CSV matching for acquisition and settlement dates.
 - Position details including current value, cost basis, maturity, estimated yield to maturity, and projected redemption.
