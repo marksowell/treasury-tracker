@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 import json
+import os
 import re
 import ssl
 import threading
@@ -71,7 +72,6 @@ def parse_xml(blob):
 
 
 def fetch_yields():
-    today_month = month_key(0)
     records = []
     for offset in range(13):
         month = month_key(offset)
@@ -167,6 +167,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("127.0.0.1", 4174), Handler)
-    print("Treasury Tracker running at http://127.0.0.1:4174")
+    port = int(os.environ.get("PORT", "4174"))
+    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    print(f"Treasury Tracker running at http://127.0.0.1:{port}")
     server.serve_forever()

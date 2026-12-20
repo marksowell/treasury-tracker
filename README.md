@@ -10,19 +10,23 @@ Requires Python 3. No packages need to be installed.
 python3 server.py
 ```
 
-Open <http://127.0.0.1:4174/>. Keep the server running while using the dashboard. It binds to `127.0.0.1` and proxies Treasury yield data so the browser can load the official XML feed despite browser cross-origin restrictions.
+### Python linting
+
+Ruff is an optional development tool; it is not needed to run the app. Install it with `python3 -m pip install ruff`, then check the Python server with `ruff check server.py`.
+
+Open <http://127.0.0.1:4174/>. Keep the server running while using the dashboard. It binds to `127.0.0.1` and proxies Treasury yield data so the browser can load the official XML feed despite browser cross-origin restrictions. The default port is `4174`; set the `PORT` environment variable to use another port (for example, `PORT=5000 python3 server.py`).
 
 ### Run with Teely
 
 You can use [Teely](https://github.com/marksowell/teely) to start and manage the local app server on your computer. Configure this folder as a Teely project with:
 
-- **Port:** `4174`
-- **Command:** `python3 server.py`
+- **Port:** `4174` (or the port you choose)
+- **Command:** `PORT=4174 python3 server.py` (replace `4174` with the registered port)
 - **Health path:** `/`
 
-Then open the local hostname for the project (for example, `https://treasury-tracker.localhost`). Teely starts and manages the local server; this does not host the app in the cloud. Portfolio data stays in browser storage on your machine.
+Then open the local hostname for the project (for example, `https://treasury-tracker.localhost`). Teely starts and manages the local server; the `PORT` value in the command must match the port registered in Teely. This does not host the app in the cloud. Portfolio data stays in browser storage on your machine.
 
-Alternatively, use Teely's **Add App with AI** on the locally cloned project folder. It can draft the registration from the README and startup details; review the command, port, and health path before saving. This repository does not need a separate Teely settings file.
+Alternatively, use Teely's **Add App with AI** on the locally cloned project folder. It can draft the registration from the README and startup details; check that the command's `PORT` and registered port match before saving. A `.env` file is not needed: `server.py` reads `PORT` directly from the process environment.
 
 ## Screenshots
 
