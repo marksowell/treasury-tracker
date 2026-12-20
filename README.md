@@ -14,9 +14,11 @@ python3 server.py
 
 Ruff is an optional development tool; it is not needed to run the app. Install it with `python3 -m pip install ruff`, then check the Python server with `ruff check server.py`.
 
-Open <http://127.0.0.1:4174/>. Keep the server running while using the dashboard. It binds to `127.0.0.1` and proxies Treasury yield data so the browser can load the official XML feed despite browser cross-origin restrictions. The default port is `4174`; set the `PORT` environment variable to use another port (for example, `PORT=5000 python3 server.py`).
+### Open the dashboard
 
-### Run with Teely
+Open <http://127.0.0.1:4174/>. Keep the server running while using the dashboard. It binds to `127.0.0.1` and proxies Treasury yield data so the browser can load the official XML feed despite browser cross-origin restrictions. To use a different port, set `PORT` when starting the server (for example, `PORT=5000 python3 server.py`).
+
+### Optional: run with Teely
 
 You can use [Teely](https://github.com/marksowell/teely) to start and manage the local app server on your computer. Configure this folder as a Teely project with:
 
@@ -30,7 +32,7 @@ Alternatively, use Teely's **Add App with AI** on the locally cloned project fol
 
 ## Screenshots
 
-The screenshot shows sample holdings with a portfolio value of about **$2.15 million**. Open `http://127.0.0.1:4174/?example=1` to view the same sample dashboard locally. Example mode does not read or change your saved positions, cash, or settings.
+The screenshot shows sample holdings. Open `http://127.0.0.1:4174/?example=1` to view the same sample dashboard locally. Example mode does not read or change your saved positions, cash, or settings.
 
 <img src="docs/screenshots/dashboard.png" alt="Treasury Tracker full dashboard with sample data" width="1451" height="2165">
 
@@ -55,7 +57,7 @@ The app matches **Symbol**, maturity, and quantity to current positions. It uses
 
 ### Try the included sample files
 
-Open `http://127.0.0.1:4174/?import-example=1` to try the import flow in an isolated blank portfolio. This mode does not read or write your saved portfolio. Import [examples/positions.csv](examples/positions.csv) first, then [examples/history.csv](examples/history.csv). The sample data has six bills, $117,250 in cash, and a total value of about **$2.15 million**. The symbols and account values are invented examples.
+Open `http://127.0.0.1:4174/?import-example=1` to try the import flow in an isolated blank portfolio. This mode does not read or write your saved portfolio. Import [examples/positions.csv](examples/positions.csv) first, then [examples/history.csv](examples/history.csv). The symbols and account values are invented examples.
 
 ## Features
 
