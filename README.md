@@ -10,10 +10,6 @@ Requires Python 3. No packages need to be installed.
 python3 server.py
 ```
 
-### Python linting
-
-Ruff is an optional development tool; it is not needed to run the app. Install it with `python3 -m pip install ruff`, then check the Python server with `ruff check server.py`.
-
 ### Open the dashboard
 
 Open <http://127.0.0.1:4174/>. Keep the server running while using the dashboard. It binds to `127.0.0.1` and proxies Treasury yield data so the browser can load the official XML feed despite browser cross-origin restrictions. To use a different port, set `PORT` when starting the server (for example, `PORT=5000 python3 server.py`).
@@ -67,6 +63,10 @@ Open `http://127.0.0.1:4174/?import-example=1` to try the import flow in an isol
 - Position details including current value, cost basis, maturity, estimated yield to maturity, and projected redemption.
 - A liquidity planner that compares a configurable cash target and deadline with money market cash and upcoming maturities.
 - A maturity ladder and portfolio summary.
+
+### Python linting
+
+Ruff is an optional development tool; it is not needed to run the app. Install it with `python3 -m pip install ruff`, then check the Python server with `ruff check server.py`.
 
 ## Privacy and data
 
